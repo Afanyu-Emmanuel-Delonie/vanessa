@@ -3,8 +3,8 @@ import { FEATURES } from './landingData';
 
 export default function Features() {
   return (
-    <section id="features" className="pb-24" style={{ backgroundColor: 'var(--color-bg)', paddingTop: '7rem' }}>
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="features" className="pb-16 sm:pb-24" style={{ backgroundColor: 'var(--color-bg)', paddingTop: '7rem' }}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16 reveal">
           <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full"
                 style={{ backgroundColor: 'var(--color-primary-50)', color: 'var(--color-primary-600)' }}>

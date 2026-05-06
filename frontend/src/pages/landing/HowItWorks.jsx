@@ -2,8 +2,8 @@ import { STEPS } from './landingData';
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-24 bg-white">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="how-it-works" className="py-16 sm:py-24 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16 reveal">
           <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full"
                 style={{ backgroundColor: 'var(--color-forest-100)', color: 'var(--color-forest-600)' }}>

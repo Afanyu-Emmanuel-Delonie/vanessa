@@ -3,9 +3,9 @@ import Icon from '../../components/Icon';
 
 export default function CTA() {
   return (
-    <section className="py-24"
+    <section className="py-16 sm:py-24"
              style={{ background: 'linear-gradient(135deg, #052E16 0%, #14532D 60%, #134E4A 100%)' }}>
-      <div className="max-w-3xl mx-auto px-6 text-center reveal">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center reveal">
         <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6"
              style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
           <Icon id="stethoscope" size={28} style={{ color: 'var(--color-primary-400)' }} />

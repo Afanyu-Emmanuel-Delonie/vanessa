@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon';
 import doc1 from '../../assets/que.png';
-import doc2 from '../../assets/doc-2.png';
+import doc2 from '../../assets/doc-1.png';
 
 const ROLES = {
   patient: {
@@ -36,21 +36,21 @@ export default function RoleSplit() {
   const role = ROLES[active];
 
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="py-16 sm:py-24 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Toggle tabs */}
-        <div className="flex justify-center mb-12">
+        <div className="flex justify-center mb-10 sm:mb-12">
           <div className="inline-flex rounded-xl p-1 gap-1"
                style={{ backgroundColor: 'var(--color-bg)', border: '1px solid var(--color-border)' }}>
             {Object.entries(ROLES).map(([key, r]) => (
               <button
                 key={key}
                 onClick={() => setActive(key)}
-                className="flex items-center gap-2 px-5 text-sm font-semibold rounded-lg transition-all duration-200"
+                className="flex items-center gap-2 px-4 sm:px-5 text-sm font-semibold rounded-lg transition-all duration-200"
                 style={{
                   height: 'var(--btn-h-sm)',
-                  backgroundColor: active === key ? role.accent : 'transparent',
+                  backgroundColor: active === key ? ROLES[key].accent : 'transparent',
                   color: active === key ? '#fff' : 'var(--color-text-muted)',
                 }}
               >
@@ -62,10 +62,10 @@ export default function RoleSplit() {
         </div>
 
         {/* Image + content */}
-        <div className="grid md:grid-cols-2 gap-10 items-stretch reveal">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 md:items-stretch reveal">
 
-          {/* Image */}
-          <div className="relative rounded-2xl overflow-hidden min-h-64">
+          {/* Image — fixed height on mobile, stretches on md+ */}
+          <div className="relative rounded-2xl overflow-hidden" style={{ minHeight: '320px' }}>
             <img
               key={active}
               src={role.img}
@@ -74,27 +74,27 @@ export default function RoleSplit() {
               style={{ transition: 'opacity 0.3s ease' }}
             />
             <div className="absolute inset-0"
-                 style={{ background: `linear-gradient(to top, ${role.accent}cc 0%, transparent 50%)` }} />
+                 style={{ background: `linear-gradient(to top, ${role.accent}cc 0%, transparent 55%)` }} />
           </div>
 
           {/* Content */}
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6"
+          <div className="flex flex-col justify-center py-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-5 self-start"
                  style={{ backgroundColor: role.accentLight, color: role.accent }}>
               <Icon id={role.icon} size={12} />
               {role.label}
             </div>
 
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4 leading-tight"
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 leading-tight"
                 style={{ color: role.accentText }}>
               {role.heading}
             </h2>
 
-            <p className="text-sm leading-relaxed mb-8" style={{ color: 'var(--color-text-muted)' }}>
+            <p className="text-sm leading-relaxed mb-7" style={{ color: 'var(--color-text-muted)' }}>
               {role.body}
             </p>
 
-            <ul className="flex flex-col gap-3 mb-10">
+            <ul className="flex flex-col gap-3 mb-8">
               {role.items.map(item => (
                 <li key={item} className="flex items-center gap-3 text-sm font-medium"
                     style={{ color: 'var(--color-text)' }}>
@@ -108,7 +108,7 @@ export default function RoleSplit() {
             </ul>
 
             <Link to={role.cta.to}
-                  className="inline-flex items-center gap-2 text-sm font-bold px-6 rounded-xl"
+                  className="inline-flex items-center gap-2 text-sm font-bold px-6 rounded-xl self-start"
                   style={{ height: 'var(--btn-h-md)', backgroundColor: role.accent, color: '#fff' }}>
               {role.cta.label}
               <Icon id="arrow-right" size={15} />

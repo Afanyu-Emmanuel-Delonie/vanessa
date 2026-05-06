@@ -4,8 +4,8 @@ import { DOCTORS } from './landingData';
 
 export default function DoctorsSection() {
   return (
-    <section id="doctors" className="py-24" style={{ backgroundColor: 'var(--color-bg)' }}>
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="doctors" className="py-16 sm:py-24" style={{ backgroundColor: 'var(--color-bg)' }}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16 reveal">
           <span className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full"
                 style={{ backgroundColor: 'var(--color-insight-bg)', color: 'var(--color-insight)' }}>
