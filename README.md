@@ -29,9 +29,18 @@ The backend uses the `seed` profile in the compose setup so the demo data is loa
 
 Use these seeded accounts when running the app with the demo database:
 
-- Admin: `admin@dhams.com` / `Admin@123`
-- Doctors: `sarah.mutesi@dhams.com`, `james.mugisha@dhams.com`, `aline.umutoni@dhams.com`, `patrick.niyonsenga@dhams.com` / `Doctor@123`
-- Patients: `vanessa.uwimana@dhams.com`, `john.doe@dhams.com`, `aimee.mukamana@dhams.com`, `eric.habimana@dhams.com` / `Patient@123`
+| Role | Email | Password |
+| --- | --- | --- |
+| Doctor | `sarah.mutesi@dhams.com` | `Doctor@123` |
+| Doctor | `james.mugisha@dhams.com` | `Doctor@123` |
+| Doctor | `aline.umutoni@dhams.com` | `Doctor@123` |
+| Doctor | `patrick.niyonsenga@dhams.com` | `Doctor@123` |
+| Patient | `vanessa.uwimana@dhams.com` | `Patient@123` |
+| Patient | `john.doe@dhams.com` | `Patient@123` |
+| Patient | `aimee.mukamana@dhams.com` | `Patient@123` |
+| Patient | `eric.habimana@dhams.com` | `Patient@123` |
+
+There is no seeded admin account in the demo data.
 
 ## Vercel Hosting
 

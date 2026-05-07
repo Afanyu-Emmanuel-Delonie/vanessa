@@ -28,7 +28,15 @@ export default function Login() {
       localStorage.setItem('fullName', data.fullName || data.fullname || 'User');
       if (data.role === 'DOCTOR') navigate('/doctor/dashboard');
       else if (data.role === 'PATIENT') navigate('/patient/dashboard');
-      else navigate('/admin/dashboard');
+      else {
+        localStorage.removeItem('token');
+        localStorage.removeItem('role');
+        localStorage.removeItem('email');
+        localStorage.removeItem('userId');
+        localStorage.removeItem('name');
+        localStorage.removeItem('fullName');
+        setError('Admin access is not enabled in this app.');
+      }
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid email or password.');
     } finally {

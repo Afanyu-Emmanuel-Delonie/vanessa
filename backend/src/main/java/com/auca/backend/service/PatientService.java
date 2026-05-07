@@ -23,6 +23,10 @@ public class PatientService {
     private final PatientRepo patientRepository;
     private final AppointmentRepo appointmentRepository;
 
+    public List<Patient> getAllPatients() {
+        return patientRepository.findAll();
+    }
+
     public Patient getById(Long patientId) {
         return patientRepository.findById(patientId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Patient not found"));

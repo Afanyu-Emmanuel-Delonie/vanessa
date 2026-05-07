@@ -16,6 +16,12 @@ import Availability from './pages/doctor/Availability';
 import Patients from './pages/doctor/Patients';
 import DoctorProfile from './pages/doctor/Profile';
 
+import AdminLayout from './pages/admin/AdminLayout';
+import AdminDashboard from './pages/admin/Dashboard';
+import AdminDoctors from './pages/admin/Doctors';
+import AdminPatients from './pages/admin/Patients';
+import AdminAppointments from './pages/admin/Appointments';
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -39,6 +45,14 @@ export default function App() {
           <Route path="availability" element={<Availability />} />
           <Route path="patients"     element={<Patients />} />
           <Route path="profile"      element={<DoctorProfile />} />
+        </Route>
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard"    element={<AdminDashboard />} />
+          <Route path="doctors"      element={<AdminDoctors />} />
+          <Route path="patients"     element={<AdminPatients />} />
+          <Route path="appointments" element={<AdminAppointments />} />
         </Route>
       </Routes>
     </BrowserRouter>

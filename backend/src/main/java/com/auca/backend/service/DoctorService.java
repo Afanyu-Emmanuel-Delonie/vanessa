@@ -20,19 +20,23 @@ import com.auca.backend.repository.AvailabilityRepo;
 import com.auca.backend.repository.DoctorRepo;
 import com.auca.backend.repository.UserRepo;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 @Service
 public class DoctorService {
     private final AvailabilityRepo availabilityRepository;
     private final AppointmentRepo appointmentRepository;
     private final DoctorRepo doctorRepository;
     private final UserRepo userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public DoctorService(AvailabilityRepo availabilityRepository, AppointmentRepo appointmentRepository,
-            DoctorRepo doctorRepository, UserRepo userRepository) {
+            DoctorRepo doctorRepository, UserRepo userRepository, PasswordEncoder passwordEncoder) {
         this.availabilityRepository = availabilityRepository;
         this.appointmentRepository = appointmentRepository;
         this.doctorRepository = doctorRepository;
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<Doctor> getAllDoctors() {
@@ -51,7 +55,7 @@ public class DoctorService {
         Doctor doctor = new Doctor();
         doctor.setFullname(request.getFullName());
         doctor.setEmail(request.getEmail());
-        doctor.setPassword(request.getPassword());
+        doctor.setPassword(passwordEncoder.encode(request.getPassword()));
         doctor.setPhone(request.getPhone());
         doctor.setRole(Role.DOCTOR);
         doctor.setSpecialization(request.getSpecialization());

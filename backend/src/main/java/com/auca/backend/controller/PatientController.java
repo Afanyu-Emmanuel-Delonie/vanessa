@@ -24,6 +24,11 @@ import lombok.RequiredArgsConstructor;
 public class PatientController {
     private final PatientService patientService;
 
+    @GetMapping
+    public ResponseEntity<List<Patient>> getAllPatients() {
+        return ResponseEntity.ok(patientService.getAllPatients());
+    }
+
     @GetMapping("/{patientId}")
     public ResponseEntity<Patient> getProfile(@PathVariable Long patientId) {
         return ResponseEntity.ok(patientService.getById(patientId));

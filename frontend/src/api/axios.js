@@ -8,8 +8,10 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  const url = config.url || '';
+  const isAuthRequest = url.startsWith('/auth/');
   const token = localStorage.getItem('token');
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (!isAuthRequest && token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 

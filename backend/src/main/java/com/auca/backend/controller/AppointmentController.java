@@ -18,6 +18,7 @@ import com.auca.backend.service.AppointmentService;
 import com.auca.backend.service.MedicalRecordService;
 
 import lombok.RequiredArgsConstructor;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/appointments")
@@ -25,6 +26,11 @@ import lombok.RequiredArgsConstructor;
 public class AppointmentController {
     private final AppointmentService appointmentService;
     private final MedicalRecordService medicalRecordService;
+
+    @GetMapping("/all")
+    public ResponseEntity<List<Appointment>> getAll() {
+        return ResponseEntity.ok(appointmentService.getAll());
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<Appointment> getById(@PathVariable Long id) {

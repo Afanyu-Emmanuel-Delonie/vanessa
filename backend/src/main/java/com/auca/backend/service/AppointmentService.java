@@ -33,6 +33,10 @@ public class AppointmentService {
         this.doctorRepository = doctorRepository;
     }
 
+    public List<Appointment> getAll() {
+        return appointmentRepository.findAll();
+    }
+
     public Appointment getById(Long appointmentId) {
         return appointmentRepository.findById(appointmentId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Appointment not found"));
